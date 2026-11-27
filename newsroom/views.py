@@ -42,8 +42,8 @@ def _aware_day(day):
     return timezone.make_aware(datetime.combine(day, time.min))
 
 
-def _form_page(request, form, title, cancel_name, *, cancel_args=None, submit_label="Сохранить"):
-    return render(request, "newsroom/form.html", {
+def _form_page(request, form, title, cancel_name, *, cancel_args=None, submit_label="Сохранить", template="newsroom/form.html"):
+    return render(request, template, {
         "form": form, "title": title, "page_title": title, "submit_label": submit_label,
         "cancel_url": reverse(f"newsroom:{cancel_name}", args=cancel_args),
     })
@@ -464,7 +464,7 @@ def event_create(request, pk=None):
             _add_error(form, exc)
         else:
             return redirect("newsroom:events")
-    return _form_page(request, form, "Изменить инфоповод" if pk else "Новый инфоповод", "events")
+    return _form_page(request, form, "Изменить инфоповод" if pk else "Новый инфоповод", "events", template="newsroom/event_form.html")
 
 
 @login_required

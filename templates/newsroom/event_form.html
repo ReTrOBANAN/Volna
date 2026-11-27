@@ -1,0 +1,33 @@
+{% extends 'newsroom/form.html' %}
+{% load static %}
+{% block fields %}
+  {{ block.super }}
+  <template id="event-time-fields">
+    <div class="form-field">
+      <label for="event-day">Дата инфоповода</label>
+      <input id="event-day" type="date" required>
+    </div>
+    <fieldset class="shift-time-range">
+      <legend>Время инфоповода</legend>
+      <div class="shift-time-inputs">
+        <div class="form-field">
+          <label for="event-from">С</label>
+          <input id="event-from" type="time" step="60" required>
+        </div>
+        <span class="shift-time-divider" aria-hidden="true">→</span>
+        <div class="form-field">
+          <label for="event-until">До</label>
+          <input id="event-until" type="time" step="60" required>
+        </div>
+      </div>
+    </fieldset>
+    <details id="event-other-day">
+      <summary>Окончание в другой день</summary>
+      <div class="form-field">
+        <label for="event-end-day">Дата окончания</label>
+        <input id="event-end-day" type="date">
+      </div>
+    </details>
+  </template>
+  <script defer src="{% static 'js/event_time.js' %}"></script>
+{% endblock %}
