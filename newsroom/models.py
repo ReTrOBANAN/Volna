@@ -153,6 +153,14 @@ class Event(TimeRange):
         ordering = ['starts_at']
         constraints = [models.CheckConstraint(condition=Q(ends_at__gt=F('starts_at')), name='event_positive_duration')]
 
+    def clean(self):
+        super().clean()
+        if self.starts_at and self.ends_at:
+            start = timezone.localtime(self.starts_at) if timezone.is_aware(self.starts_at) else self.starts_at
+            end = timezone.localtime(self.ends_at) if timezone.is_aware(self.ends_at) else self.ends_at
+            if start.date() != end.date():
+                raise ValidationError({'ends_at': 'Инфоповод должен начинаться и заканчиваться в один день.'})
+
     @property
     def temporal_status(self):
         now = timezone.now()

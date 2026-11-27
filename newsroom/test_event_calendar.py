@@ -206,6 +206,13 @@ class EventCalendarTests(TestCase):
         self.assertEqual(parsed.field('ends_at')['value'], '2028-01-05T13:00')
         self.assertEqual(Event.objects.count(), 1)
 
+    def test_event_must_end_on_its_local_start_date(self):
+        response = self.client.post(self.create_url, self.payload(
+            starts_at='2027-03-12T23:50', ends_at='2027-03-13T00:10'))
+        self.assertFormError(response.context['form'], 'ends_at',
+                             'Инфоповод должен начинаться и заканчиваться в один день.')
+        self.assertFalse(Event.objects.exists())
+
     def test_successful_create_and_edit_return_to_the_event_calendar(self):
         response = self.client.post(self.create_url, self.payload())
         self.assertRedirects(response, self.url)
